@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자동차램프 제조업 월간 핵심 체크리스트</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #d1d5db;
+      --bg: #ffffff;
+      --head: #f3f4f6;
+      --ok: #166534;
+      --warn: #92400e;
+      --risk: #991b1b;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 190mm;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: auto 1fr auto 1fr;
+      gap: 4px 8px;
+      margin: 6px 0 10px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      background: #fafafa;
+    }
+
+    .meta b {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .line {
+      border-bottom: 1px solid var(--line);
+      min-height: 16px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      margin: 0 0 8px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      background: #f9fafb;
+      font-weight: 700;
+    }
+
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .risk { color: var(--risk); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--head);
+      text-align: left;
+      font-size: 12px;
+    }
+
+    .status {
+      width: 72px;
+      text-align: center;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .checks td:nth-child(1) { width: 22%; }
+    .checks td:nth-child(2) { width: 60%; }
+    .checks td:nth-child(3) { width: 18%; }
+
+    .section-title {
+      margin: 10px 0 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .action td:nth-child(1) { width: 28%; }
+    .action td:nth-child(2) { width: 30%; }
+    .action td:nth-child(3) { width: 42%; }
+
+    .summary td:nth-child(1) {
+      width: 22%;
+      background: var(--head);
+      font-weight: 700;
+    }
+
+    .boxes {
+      letter-spacing: 2px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="title-row">
+      <h1>자동차램프 제조업 월간 핵심 체크리스트</h1>
+    </div>
+
+    <div class="meta">
+      <b>작성월</b><div class="line"></div>
+      <b>작성일</b><div class="line"></div>
+      <b>작성자</b><div class="line"></div>
+      <b>부서</b><div class="line"></div>
+    </div>
+
+    <div class="legend">
+      <span class="ok">🟢 정상</span>
+      <span class="warn">🟡 주의</span>
+      <span class="risk">🔴 위험</span>
+    </div>
+
+    <div class="section-title">1) 이번 달 상태판</div>
+    <table class="checks">
+      <thead>
+        <tr>
+          <th>핵심영역</th>
+          <th>체크 기준(간단)</th>
+          <th class="status">상태</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>납기</td><td>고객 납기 지연 없음</td><td class="status">🟢 ☐  🟡 ☐  🔴 ☐</td></tr>
+        <tr><td>품질</td><td>불량·클레임 전월 대비 증가 없음</td><td class="status">🟢 ☐  🟡 ☐  🔴 ☐</td></tr>
+        <tr><td>생산성</td><td>라인 멈춤·병목으로 큰 차질 없음</td><td class="status">🟢 ☐  🟡 ☐  🔴 ☐</td></tr>
+        <tr><td>자재</td><td>LED·PCB·렌즈 부족 없이 생산 가능</td><td class="status">🟢 ☐  🟡 ☐  🔴 ☐</td></tr>
+        <tr><td>원가</td><td>목표 원가 범위 내 운영</td><td class="status">🟢 ☐  🟡 ☐  🔴 ☐</td></tr>
+        <tr><td>개발/변경</td><td>APQP·PPAP·설계변경 일정 지연 없음</td><td class="status">🟢 ☐  🟡 ☐  🔴 ☐</td></tr>
+        <tr><td>인증/법규</td><td>ECE·DOT·KC 및 규제 이슈 없음</td><td class="status">🟢 ☐  🟡 ☐  🔴 ☐</td></tr>
+        <tr><td>안전/환경</td><td>사고·법규 위반·미조치 없음</td><td class="status">🟢 ☐  🟡 ☐  🔴 ☐</td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">2) 문제 항목 액션 (주의/위험만 작성)</div>
+    <table class="action">
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>원인 한 줄</th>
+          <th>이번 달 조치 (누가 / 언제)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>&nbsp;</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td></tr>
+        <tr><td>&nbsp;</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">3) 대표 보고 한 줄</div>
+    <table class="summary">
+      <tbody>
+        <tr>
+          <td>종합 상태</td>
+          <td class="boxes">☐ 양호   ☐ 보통   ☐ 위험</td>
+        </tr>
+        <tr>
+          <td>가장 시급한 1가지</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>필요 의사결정 1가지</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">출력 팁: 브라우저 인쇄에서 배율 100%, 여백 "기본" 또는 "좁게"로 설정하면 A4 한 페이지에 맞습니다.</div>
+  </div>
+</body>
+</html>
